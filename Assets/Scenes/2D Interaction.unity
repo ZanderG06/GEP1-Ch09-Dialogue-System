@@ -526,6 +526,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &501898022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 501898024}
+  - component: {fileID: 501898023}
+  m_Layer: 0
+  m_Name: DialogueManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &501898023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501898022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc77c516dfd4314fb32cc04e807df47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &501898024
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501898022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -663,6 +707,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1756705438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &527421524 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9137456971105611655, guid: 6c2c6db686eaa4c43a8d70548fd129d3, type: 3}
+  m_PrefabInstance: {fileID: 8726443442751965045}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &527421529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527421524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7dd9a6ff9c890c42b77430347a2dfb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue:
+    name: John Human
+    sentences:
+    - How do you do fellow human?
+    - It is I John Gno- I MEAN HUMAN
+    - I am NOT a Gnome!
+    - Phew almost blew my cover
 --- !u!1001 &609325327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10665,6 +10733,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8286655095087895793, guid: 6c2c6db686eaa4c43a8d70548fd129d3, type: 3}
+      propertyPath: m_Radius
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 9137456971105611655, guid: 6c2c6db686eaa4c43a8d70548fd129d3, type: 3}
       propertyPath: m_Name
       value: Gnome
@@ -10672,7 +10744,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9137456971105611655, guid: 6c2c6db686eaa4c43a8d70548fd129d3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 527421529}
   m_SourcePrefab: {fileID: 100100000, guid: 6c2c6db686eaa4c43a8d70548fd129d3, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -10684,3 +10759,4 @@ SceneRoots:
   - {fileID: 609325327}
   - {fileID: 6494464625375679341}
   - {fileID: 8726443442751965045}
+  - {fileID: 501898024}
