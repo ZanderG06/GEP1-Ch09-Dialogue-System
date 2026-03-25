@@ -3,10 +3,51 @@ using UnityEngine;
 
 public class DialogueManager : MonoBehaviour
 {
-    private Queue<string> sentences;
+    private UIManager uiManager;
+    private PlayerMovementController playerMovement;
+    private PlayerInteractionController playerInteraction;
 
-    private void Start()
+    private Queue<string> dialogueQueue;
+
+    public bool inDialogue = false;
+
+    private void Awake()
     {
-        sentences = new Queue<string>();
+        uiManager = ServiceHub.Instance.UIManager;
+        playerMovement = ServiceHub.Instance.Player.GetComponent<PlayerMovementController>();
+        playerInteraction = ServiceHub.Instance.Player.GetComponent<PlayerInteractionController>();
+
+        dialogueQueue = new Queue<string>();
+    }
+
+    public void StartDialogue(string[] sentences)
+    {
+        uiManager.ShowDialoguePanel();
+        inDialogue = true;
+        playerMovement.moveEnabled = false;
+
+        foreach (string currentString in sentences) dialogueQueue.Enqueue(currentString);
+
+        DisplayNextString();
+    }
+
+    public void DisplayNextString()
+    {
+        if(dialogueQueue.Count == 0)
+        {
+            EndDialogue();
+            return;
+        }
+        else if(dialogueQueue.Count > 0) uiManager.SetDialogueText(dialogueQueue.Dequeue());
+    }
+
+    private void EndDialogue()
+    {
+        dialogueQueue.Clear();
+
+        uiManager.HideDialoguePanel();
+
+        inDialogue = false;
+        playerMovement.moveEnabled = true;
     }
 }

@@ -5,7 +5,7 @@ using System.Collections;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] bool debugEnabled = false;
+    //[SerializeField] bool debugEnabled = false;
 
     [Header("Interact Prompt")]
     [SerializeField] private TMP_Text promptText;
@@ -18,7 +18,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text messageText;
     private Coroutine messageFadeCoroutine;
 
-    [Header("Dialoge")]
+    [Header("Dialogue")]
     // reference TMP IMage
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text dialogueText;
@@ -113,6 +113,10 @@ public class UIManager : MonoBehaviour
         dialoguePanel.SetActive(false);
     }
 
+    public void SetDialogueText(string dialogueString)
+    {
+        dialogueText.text = dialogueString;
+    }
 
     #endregion
 
